@@ -1,0 +1,26 @@
+# Reusable pr-standard check (rules: PR_GUIDE.md). Each repo switches it on with callers/pr-standard.yml copied to
+# .github/workflows/pr-standard.yml.
+name: PR standard
+
+on:
+  workflow_call:
+
+jobs:
+  pr-standard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out the standard
+        uses: actions/checkout@v4
+        with:
+          repository: biglazygrog/.github
+          ref: main
+          path: .pr-standard
+      - name: Run the check
+        run: python3 .pr-standard/scripts/pr_check.py --github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

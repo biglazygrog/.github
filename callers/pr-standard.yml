@@ -1,0 +1,19 @@
+# Copy to .github/workflows/pr-standard.yml in each repo. Rules: https://github.com/biglazygrog/.github/blob/main/PR_GUIDE.md
+name: PR standard
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: pr-standard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  check:
+    uses: biglazygrog/.github/.github/workflows/pr-standard.yml@main
