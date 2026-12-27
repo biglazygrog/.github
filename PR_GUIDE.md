@@ -101,7 +101,10 @@ This is not a judgement on AI code. It tells the reviewer where to spend their a
 
 - Nobody merges their own material PR without a second read: a person, or a review agent run with the pr-standard
   skill, whose findings are answered in the PR.
-- Agent-written PRs get a person's review of every main-code line before merge.
+- Agent-written PRs get a person's review of every main-code line before merge. Exception: a repository may let agents
+  merge PRs for a task the owner approved in writing beforehand, if its rules require all of: passing tests on GitHub, a
+  review of every line by a separate agent on the exact commit merged, and a merge command that refuses otherwise.
+  Changes to rules, permissions or checks are never covered by the exception.
 - The reviewer checks the claims, not only the code: rerun the tests, check the type matches the diff, check a
   `refactor` really leaves the outputs unchanged, and check the "How it was checked" numbers.
 - Repo-specific checks (for example a package self-check, template round-trips, registered tests committed before a
